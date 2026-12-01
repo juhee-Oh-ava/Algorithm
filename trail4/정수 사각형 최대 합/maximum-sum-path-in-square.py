@@ -12,6 +12,8 @@ for i in range(n):
         elif i == 0:
             dp[i][j] = dp[i][j - 1] + grid[i][j]
         else:
-            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]) + grid[i][j]
+            dp[i][j] = max(
+            dp[i - 1][j] + grid[i][j],
+            dp[i][j - 1] + grid[i][j])
 
 print(dp[-1][-1])
